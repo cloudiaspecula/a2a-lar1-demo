@@ -1,0 +1,33 @@
+{
+  "name": "LAR-1 Demo Agent",
+  "version": "0.1.0",
+  "description": "A2A-compatible agent with LAR-1 semantic routing",
+  "capabilities": {
+    "lar1-routing": {
+      "description": "Routes requests by LAR-1 confidence, evidence, and time metadata",
+      "thresholds": {
+        "low": 0.3,
+        "medium": 0.5,
+        "high": 0.7
+      },
+      "model_zones": [
+        "cloud-smart",
+        "cloud-fast",
+        "local",
+        "deep"
+      ]
+    }
+  },
+  "message_types": [
+    "text",
+    "application/lar+json"
+  ],
+  "endpoints": {
+    "agent_card": "GET /.well-known/agent-card",
+    "task_send": "POST /tasks/send"
+  },
+  "authentication": {
+    "type": "none",
+    "note": "Demo only — no auth required"
+  }
+}
